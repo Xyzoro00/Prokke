@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c9c2ff">
+<title>NSFWPH · Leaderboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2d2150;--mut:#7a6fa6;--pink:#ff8fc0;--pink2:#ff5fa8;--lav:#b9a6ff;--lav2:#7c6cf0;--sky:#8fd0ff;--mint:#5fe0bb;--gold:#ffc94d;--silver:#c9d0ee;--bronze:#f0a672;--card:rgba(255,255,255,.72)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.55;background:linear-gradient(180deg,#ffd6e8 0%,#e3c9ff 38%,#b9d4ff 72%,#a8e3ff 100%);background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 65%);mask-image:linear-gradient(180deg,#000,transparent 65%)}
+  .cloud{position:fixed;z-index:0;pointer-events:none;background:#fff;border-radius:999px;opacity:.55;filter:blur(2px);animation:cl 40s linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .c1{width:180px;height:44px;top:18%;left:-200px}.c1::before{width:70px;height:70px;left:30px;top:-34px}.c1::after{width:90px;height:90px;left:80px;top:-48px}
+  .c2{width:240px;height:54px;top:62%;left:-260px;animation-duration:58s;animation-delay:-20s;opacity:.4}.c2::before{width:90px;height:90px;left:40px;top:-44px}.c2::after{width:110px;height:110px;left:110px;top:-60px}
+  @keyframes cl{to{transform:translateX(calc(100vw + 520px))}}
+  #petals{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .petal{position:absolute;top:-30px;width:14px;height:14px;background:linear-gradient(135deg,#ffc2dc,#ff8fc0);border-radius:150% 0 150% 0;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0)}100%{transform:translate3d(var(--dx),108vh,0) rotate(540deg)}}
+
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+  .app{position:relative;z-index:1;max-width:1100px;margin:auto;padding:1.2rem 1.1rem 3rem}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.65rem;font:400 1.25rem "Dela Gothic One",sans-serif;letter-spacing:.02em}
+  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--lav2));border:2.5px solid #fff;box-shadow:3px 3px 0 rgba(124,108,240,.45);display:grid;place-items:center;transform:rotate(-6deg)}
+  .logo i{width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+  .brand small{font:700 .62rem "Zen Maru Gothic";color:var(--mut);letter-spacing:.2em;display:block;margin-top:-.15rem}
+  .state{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.78rem;letter-spacing:.1em;padding:.5rem 1rem;border-radius:999px;background:var(--card);border:2.5px solid #fff;box-shadow:3px 3px 0 rgba(185,166,255,.5);backdrop-filter:blur(10px)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);color:var(--mint);box-shadow:0 0 10px currentColor}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;margin-bottom:1.4rem}
+  .kicker{display:inline-block;font-weight:900;font-size:.74rem;letter-spacing:.22em;color:#fff;background:linear-gradient(100deg,var(--pink2),var(--lav2));padding:.3rem .9rem;border-radius:999px;border:2px solid #fff;box-shadow:2px 2px 0 rgba(124,108,240,.4);margin-bottom:.9rem}
+  h1{font:400 clamp(2.4rem,9vw,4.6rem)/1 "Dela Gothic One",sans-serif;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--pink2),6px 6px 0 rgba(124,108,240,.45)}
+  .jp{font-weight:900;color:var(--lav2);letter-spacing:.35em;font-size:.95rem;margin:.9rem 0 .5rem}
+  .lead{color:var(--mut);max-width:460px;font-weight:500}
+  .mascot{position:relative;width:min(200px,38vw);animation:bob 4s ease-in-out infinite}
+  .mascot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 0 rgba(124,108,240,.25))}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+  .spark{position:absolute;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px #fff)}
+  .s1{width:22px;height:22px;top:6%;left:-8%}.s2{width:14px;height:14px;top:30%;right:-6%;animation-delay:-.8s;background:#ffe27a}.s3{width:18px;height:18px;bottom:10%;left:-4%;animation-delay:-1.5s;background:#ffc2dc}
+  @keyframes tw{0%,100%{transform:scale(.5) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+
+  .steps{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+  .steps span{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.8rem;padding:.4rem .9rem .4rem .45rem;border-radius:999px;background:var(--card);border:2px solid #fff}
+  .steps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:#fff;background:linear-gradient(135deg,var(--pink),var(--lav2))}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-bottom:1.1rem}
+  .stat{position:relative;background:var(--card);border:2.5px solid #fff;border-radius:22px;padding:.9rem 1.1rem;box-shadow:4px 4px 0 rgba(185,166,255,.5);backdrop-filter:blur(12px);min-width:0;overflow:hidden}
+  .stat::after{content:"";position:absolute;right:10px;top:10px;width:14px;height:14px;background:var(--t);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+  .stat:nth-child(1){--t:var(--pink)}.stat:nth-child(2){--t:var(--sky)}.stat:nth-child(3){--t:var(--gold)}.stat:nth-child(4){--t:var(--lav)}
+  .stat small{display:block;font-weight:900;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+  .stat b{display:block;font:400 1.7rem/1.3 "Dela Gothic One",sans-serif;margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .stat:nth-child(4) b{font-size:1.1rem;line-height:2.4}
+
+  .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:1.1rem;align-items:start}
+  .glass{background:var(--card);border:2.5px solid #fff;border-radius:28px;padding:1.35rem;box-shadow:6px 6px 0 rgba(185,166,255,.5);backdrop-filter:blur(14px);min-width:0;overflow:hidden}
+  .side{display:flex;flex-direction:column;gap:1.1rem;position:sticky;top:1rem;min-width:0}
+  h2{font:400 1.1rem "Dela Gothic One",sans-serif;margin-bottom:.15rem}
+  .sub{color:var(--mut);font-size:.8rem;font-weight:500;margin-bottom:.9rem}
+  textarea,input{width:100%;background:#fff;border:2.5px solid var(--lav);border-radius:16px;padding:.8rem 1rem;color:var(--ink);font:500 .92rem "Zen Maru Gothic",sans-serif;transition:.2s;resize:vertical}
+  textarea::placeholder,input::placeholder{color:#b5abd8}
+  textarea:focus,input:focus{border-color:var(--pink2);box-shadow:0 0 0 4px rgba(255,95,168,.18)}
+  .row{display:flex;gap:.6rem;margin-top:.8rem}
+  .go{flex:1;min-height:50px;padding:.8rem;border-radius:16px;font-weight:900;color:#fff;letter-spacing:.04em;background:linear-gradient(100deg,var(--pink2),var(--lav2));border:2.5px solid #fff;box-shadow:0 5px 0 #b13b86;transition:.15s}
+  .go:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b13b86}
+  .go:active{transform:translateY(4px);box-shadow:0 1px 0 #b13b86}
+  .go:disabled{opacity:.55;transform:none;cursor:not-allowed}
+  .ghost{min-height:50px;padding:.8rem 1.1rem;border-radius:16px;font-weight:700;background:#fff;border:2.5px solid var(--lav);color:var(--lav2);transition:.2s}
+  .ghost:hover{background:var(--lav);color:#fff}
+  .hint{font-size:.74rem;color:var(--mut);margin-top:.8rem;font-weight:500;overflow-wrap:anywhere}
+
+  #feed{display:flex;flex-direction:column;gap:.5rem;max-height:200px;overflow-y:auto;padding-right:4px}
+  .ev{display:flex;gap:.6rem;align-items:flex-start;font-size:.78rem;font-weight:500;color:var(--mut);animation:up .35s ease;overflow-wrap:anywhere}
+  .ev i{width:9px;height:9px;border-radius:50%;margin-top:.4rem;flex:none;background:var(--sky)}
+  .ev.ok{color:#1f8f70}.ev.ok i{background:var(--mint)}
+  .ev.bad{color:#c2386f}.ev.bad i{background:var(--pink2)}
+  .ev time{opacity:.55;margin-right:.4rem;font-weight:700}
+
+  .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-items:end;margin-bottom:1.2rem}
+  .pod{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem .5rem;border-radius:22px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.55));border:2.5px solid #fff;box-shadow:4px 4px 0 var(--c);animation:up .5s ease}
+  .pod.p1{padding:1.6rem .5rem;--c:var(--gold)}.pod.p2{--c:var(--silver)}.pod.p3{--c:var(--bronze)}
+  .pod.p1::before{content:"";position:absolute;top:-16px;left:50%;width:30px;height:20px;transform:translateX(-50%);background:var(--gold);border:2px solid #fff;clip-path:polygon(0 100%,0 20%,25% 55%,50% 0,75% 55%,100% 20%,100% 100%)}
+  .pod .badge{flex:none;width:34px;height:34px;border-radius:50%;margin:0 auto .45rem;display:grid;place-items:center;font:400 .95rem "Dela Gothic One",sans-serif;color:var(--ink);background:var(--c);border:2.5px solid #fff}
+  .pod .name{width:100%;font-weight:900;font-size:clamp(.74rem,2.8vw,1rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pod .pt{font-weight:700;font-size:clamp(.72rem,2.6vw,.88rem);color:var(--mut)}
+  .pod.empty{opacity:.55}
+
+  .tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  .seg{display:flex;padding:4px;border-radius:16px;background:rgba(255,255,255,.65);border:2.5px solid #fff}
+  .seg button{min-height:40px;padding:.4rem 1rem;border-radius:12px;font-size:.82rem;font-weight:700;color:var(--mut);transition:.2s}
+  .seg button.on{background:linear-gradient(100deg,var(--pink),var(--lav));color:#fff;box-shadow:0 3px 0 rgba(124,108,240,.5)}
+  .find{flex:1;min-width:170px;position:relative}
+  .find::before{content:"";position:absolute;left:1rem;top:50%;width:11px;height:11px;margin-top:-8px;border:2.5px solid var(--lav2);border-radius:50%}
+  .find::after{content:"";position:absolute;left:1.95rem;top:50%;width:7px;height:2.5px;margin-top:5px;background:var(--lav2);transform:rotate(45deg);border-radius:2px}
+  .find input{padding-left:2.7rem;height:50px}
+
+  #results{display:flex;flex-direction:column;gap:.6rem;min-height:200px}
+  .item{display:grid;grid-template-columns:32px 46px minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem 1rem;border-radius:20px;background:#fff;border:2.5px solid #fff;box-shadow:3px 3px 0 rgba(185,166,255,.4);transition:.2s;animation:up .4s ease;position:relative}
+  .item:hover{transform:translateX(4px);box-shadow:3px 3px 0 var(--pink)}
+  
+  .copy-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.9);border:1.5px solid var(--lav2);color:var(--lav2);font-size:0.65rem;padding:2px 8px;border-radius:8px;font-weight:700;opacity:0;transition:0.2s;cursor:pointer;z-index:10;}
+  .item:hover .copy-btn{opacity:1;}
+  .copy-btn:hover{background:var(--lav2);color:#fff;}
+
+  .no{font:400 .9rem "Dela Gothic One",sans-serif;color:var(--lav2);text-align:center}
+  .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--lav)}
+  .nm{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:40px}
+  .mt{font-size:.72rem;font-weight:500;color:var(--mut);display:flex;gap:.1rem .8rem;flex-wrap:wrap}
+  .lv{color:var(--pink2);font-weight:900}
+  .track{height:7px;border-radius:9px;background:#efe8ff;margin-top:.45rem;overflow:hidden}
+  .track i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--lav2));transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .sc{text-align:right;font:400 1.05rem "Dela Gothic One",sans-serif;color:var(--lav2)}
+  .sc small{display:block;font:900 .58rem "Zen Maru Gothic";color:var(--mut);letter-spacing:.16em}
+  .none{text-align:center;color:var(--mut);padding:3rem 1rem;font-weight:500}
+  .none b{display:block;color:var(--ink);font:400 1.05rem "Dela Gothic One",sans-serif;margin-bottom:.3rem}
+  footer{text-align:center;margin-top:2rem;font-weight:700;font-size:.72rem;letter-spacing:.2em;color:var(--lav2)}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--lav);border-radius:9px}
+
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;font-size:14px;transition:0.3s;opacity:0;z-index:999;}
+  #toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  @media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){
+    .app{padding:1rem .8rem 2.5rem}
+    .hero{grid-template-columns:minmax(0,1fr) 110px}
+    .glass{padding:1.05rem;border-radius:24px}
+    .pod{padding:.8rem .3rem}.pod.p1{padding:1.3rem .3rem}
+    .pod .badge{width:28px;height:28px;font-size:.8rem}
+    .tools{flex-direction:column}.seg{width:100%}.seg button{flex:1;padding:.4rem .3rem}
+    .find{width:100%;min-width:0}
+    .item{grid-template-columns:28px minmax(0,1fr) auto;gap:.6rem;padding:.75rem}
+    .av{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div id="petals"></div>
+<div id="toast">Combo Copied!</div>
+
+<div class="app">
+  <nav class="nav">
+    <div class="brand"><span class="logo"><i></i></span><div>NSFWPH<small>NODE</small></div></div>
+    <div class="state"><span class="dot" id="dot"></span><span id="status">READY</span></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="kicker">LEADERBOARD</span>
+      <h1>NSFWPH</h1>
+      <p class="jp">ランキング</p>
+      <p class="lead">Live account checker. Type your combos, press launch, and watch the ranks bloom.</p>
+    </div>
+    <div class="mascot" aria-hidden="true">
+      <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+      <svg viewBox="0 0 160 160">
+        <ellipse cx="80" cy="88" rx="58" ry="60" fill="#7c6cf0"/>
+        <path d="M80 38 Q72 16 92 12" stroke="#7c6cf0" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="80" cy="94" r="44" fill="#ffe8da"/>
+        <path d="M34 90 Q36 36 80 34 Q124 36 126 90 Q110 64 98 68 Q86 48 76 68 Q56 56 34 90Z" fill="#7c6cf0"/>
+        <path d="M52 62 Q64 50 76 56" stroke="#a99bff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="63" cy="98" rx="7" ry="10" fill="#2d2150"/><ellipse cx="97" cy="98" rx="7" ry="10" fill="#2d2150"/>
+        <circle cx="66" cy="93" r="3" fill="#fff"/><circle cx="100" cy="93" r="3" fill="#fff"/>
+        <circle cx="60" cy="102" r="1.5" fill="#fff"/><circle cx="94" cy="102" r="1.5" fill="#fff"/>
+        <ellipse cx="50" cy="110" rx="8" ry="4.5" fill="#ff9cc2" opacity=".7"/><ellipse cx="110" cy="110" rx="8" ry="4.5" fill="#ff9cc2" opacity=".7"/>
+        <path d="M73 113 Q80 120 87 113" stroke="#2d2150" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M120 46 L144 32 L144 60Z M120 46 L96 32 L96 60Z" fill="#ff8fc0" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="120" cy="46" r="6" fill="#ff5fa8" stroke="#fff" stroke-width="2"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="steps">
+    <span><b>1</b>Type combos</span><span><b>2</b>Press launch</span><span><b>3</b>Sort and copy</span>
+  </div>
+
+  <section class="stats">
+    <div class="stat"><small>Records</small><b id="total">0</b></div>
+    <div class="stat"><small>Showing</small><b id="displayed">0</b></div>
+    <div class="stat"><small>Top score</small><b id="top">0</b></div>
+    <div class="stat"><small>Longest member</small><b id="oldest">--</b></div>
+  </section>
+
+  <main class="layout">
+    <aside class="side">
+      <div class="glass">
+        <h2>Load members</h2><p class="sub">Format: email:password</p>
+        <textarea id="input" rows="5" placeholder="email1@gmail.com:pass123&#10;email2@gmail.com:pass456" aria-label="Combos"></textarea>
+        <div class="row"><button class="go" id="run">Start Checking</button><button class="ghost" id="clear">Reset</button></div>
+      </div>
+      <div class="glass">
+        <h2>Activity</h2><p class="sub">Live logs</p>
+        <div id="feed"><div class="ev"><i></i><span>Waiting for launch</span></div></div>
+      </div>
+    </aside>
+
+    <section class="glass">
+      <div class="podium" id="podium"></div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Sort">
+          <button class="on" data-sort="high">Top</button><button data-sort="low">Lowest</button><button data-sort="old">Veterans</button>
+        </div>
+        <div class="find"><input id="search" placeholder="Search members" aria-label="Search members"></div>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer>NSFWPH NODE · PRODUCTION BUILD</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let records=[],sort="high",running=false;
+
+const cols=["#ff8fc0","#b9a6ff","#5fc9e8","#7c6cf0","#ff9f7a","#4fd1a8"];
+const colorFor=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return cols[h%cols.length]};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+
+(function(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const box=$("petals");
+  for(let i=0;i<20;i++){
+    const p=el("i","petal"),s=8+Math.random()*12;
+    p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*160-80)|0}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;
+    box.appendChild(p);
+  }
+})();
+
+function log(msg,type=""){
+  const e=el("div","ev "+type);
+  e.append(el("i"));
+  const s=el("span");
+  s.append(el("time","",new Date().toLocaleTimeString("en-US",{hour12:false})),document.createTextNode(msg));
+  e.append(s);
+  $("feed").appendChild(e);
+  $("feed").scrollTop=$("feed").scrollHeight;
+}
+
+function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = $("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+    }).catch(err => {
+        alert("Failed to copy: " + err);
+    });
+}
+
+function parsePts(p) {
+    if (!p || p === "Not found" || p === "N/A") return 0;
+    return parseInt(p.toString().replace(/,/g, '')) || 0;
+}
+
+function parseDate(d) {
+    if (!d || d === "Not found" || d === "N/A") return 8640000000000000;
+    return new Date(d).getTime() || 8640000000000000;
+}
+
+function podium(){
+  const box=$("podium");box.replaceChildren();
+  const top=[...records].sort((a,b)=>parsePts(b.points)-parsePts(a.points)).slice(0,3);
+  [1,0,2].forEach(i=>{
+    const x=top[i];
+    const p=el("div","pod p"+(i+1)+(x?"":" empty"));
+    p.append(el("div","badge",String(i+1)),el("div","name",x?x.username:"Empty"),el("div","pt",x?parsePts(x.points).toLocaleString():"-"));
+    box.appendChild(p);
+  });
+}
+
+function render(){
+  const q=$("search").value.toLowerCase();
+  const list=records.filter(x=>x.username.toLowerCase().includes(q));
+  
+  list.sort((a,b)=>{
+      if(sort==="high") return parsePts(b.points) - parsePts(a.points);
+      if(sort==="low") return parsePts(a.points) - parsePts(b.points);
+      return parseDate(a.joined) - parseDate(b.joined);
+  });
+  
+  $("total").textContent=records.length;
+  $("displayed").textContent=list.length;
+  $("top").textContent=records.length?Math.max(...records.map(x=>parsePts(x.points))).toLocaleString():"0";
+  
+  const oldest = records.length ? records.reduce((a,b)=>parseDate(a.joined)<parseDate(b.joined)?a:b).username : "--";
+  $("oldest").textContent=oldest;
+
+  podium();
+  const box=$("results");box.replaceChildren();
+  
+  if(!list.length){
+    const n=el("div","none");
+    n.append(el("b","",records.length?"No matches":"The board is empty"),
+             document.createTextNode(records.length?"Try a different name.":"Add combos and press Start."));
+    box.appendChild(n);return;
+  }
+  
+  const max=Math.max(...records.map(x=>parsePts(x.points))) || 1;
+  
+  list.forEach((x,i)=>{
+    const it=el("article","item");
+    const copyBtn = el("button", "copy-btn", "COPY");
+    copyBtn.onclick = (e) => { e.preventDefault(); copyText(x.combo); };
+    
+    const av=el("div","av",x.username.slice(0,2).toUpperCase());
+    av.style.background=colorFor(x.username);
+    
+    const info=el("div");info.style.minWidth="0";
+    const mt=el("div","mt");
+    mt.append(el("span","lv",x.forum_level || "N/A"),el("span","","Since "+(x.joined||"N/A")),el("span","",(x.posts||"0")+" posts"));
+    
+    const tr=el("div","track"),f=el("i");tr.append(f);
+    requestAnimationFrame(()=>f.style.width=(parsePts(x.points)/max*100)+"%");
+    
+    info.append(el("div","nm",x.username),mt,tr);
+    const sc=el("div","sc",parsePts(x.points).toLocaleString());sc.append(el("small","","POINTS"));
+    
+    it.append(el("div","no",String(i+1).padStart(2,"0")),av,info,sc,copyBtn);
+    box.appendChild(it);
+  });
+}
+
+document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{
+  sort=b.dataset.sort;
+  document.querySelectorAll("[data-sort]").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+$("search").oninput=render;
+$("clear").onclick=()=>{records=[];$("input").value="";$("feed").replaceChildren();log("Board reset.");render()};
+
+$("run").onclick=async()=>{
+  if(running)return;
+  const inputData = $("input").value;
+  const combos = inputData.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  
+  if(!combos.length){
+      log("Add combos first.","bad");$("input").focus();return;
+  }
+  
+  running=true;$("run").disabled=true;
+  $("status").textContent="RUNNING";$("dot").style.color=$("dot").style.background="var(--gold)";
+  $("feed").replaceChildren();records=[];render();
+  log("Starting engine...");
+  
+  try {
+     const response = await fetch('/check', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ accounts: inputData })
+     });
+     
+     if(!response.ok) {
+         const err = await response.json();
+         throw new Error(err.error || "Server returned an error");
+     }
+     
+     const reader = response.body.getReader();
+     const decoder = new TextDecoder();
+     let buffer = ''; 
+     
+     while(true) {
+         const {value, done} = await reader.read();
+         if(done) break;
+         
+         buffer += decoder.decode(value, {stream: true});
+         const lines = buffer.split('\n');
+         buffer = lines.pop();
+         
+         for(const line of lines) {
+             if(line.trim()) {
+                 try {
+                     const data = JSON.parse(line);
+                     if(data.type === 'log') {
+                         log(data.message, "ev");
+                     } else if(data.type === 'result') {
+                         records.push(data);
+                         log(`[HIT] ${data.username}`, "ok");
+                         render();
+                     } else if(data.type === 'error') {
+                         log(`[MISS] ${data.username} - ${data.message}`, "bad");
+                     } else if(data.type === 'done') {
+                         log("Execution complete.", "ok");
+                     }
+                 } catch(e) { console.error("Parse Error:", e, line); }
+             }
+         }
+     }
+  } catch(err) {
+      log("Critical error: " + err.message, "bad");
+  } finally {
+      $("status").textContent="READY";$("dot").style.color=$("dot").style.background="var(--mint)";
+      $("run").disabled=false;running=false;
+  }
+};
+render();
+</script>
+</body>
+</html>

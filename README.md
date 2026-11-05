@@ -1,2 +1,0 @@
-# Prokke
-A account checker
